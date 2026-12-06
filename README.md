@@ -23,3 +23,14 @@ The supplied archive contains a Git remote pointing to https://github.com/coding
 ## Validation
 
 Run `python -m unittest discover -s tests -v`. Tests cover hashing, mining, sequential proof, valid chains, tampering, missing blocks and invalid indices. This checks an educational single-process chain, not consensus among distributed nodes.
+
+<!-- aitokeniartverse-phase-relationship -->
+## AiTokeniartverse — Phase 2: Blockchain File Storage (2024)
+
+This is the separate second phase of the AiTokeniartverse academic project, following [Phase 1: AI artwork and NFT creation](https://github.com/Neelesh-Babu/ai-nft-generator).
+
+![Historical document transaction confirmation](docs/demo/document-transaction-confirmed.png)
+
+[View the original Phase 2 document-upload and transaction demonstration](docs/demo/README.md).
+
+The supplied original Phase 2 archive contains a Flask upload client and peer API branded AiTokeniartverse. The published code is the Python blockchain core and proof-of-work experiment; the historical Ethereum/MetaMask document-tokenization interface is not reproduced by this repository. Existing attribution and limitations apply.
