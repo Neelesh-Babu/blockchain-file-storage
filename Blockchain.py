@@ -67,18 +67,19 @@ class Blockchain:
         self.pending.append(transaction)
         
     # Checks if the chain is valid
-    def check_chain_validity(this, chain):
-        result = True
-        prev_hash = "0"
-        #for every block in the chain
-        for block in chain:
-            block_hash = block.hash #get the hash of this block and check if its a valid hash
-            if this.is_valid(block, block.hash) and prev_hash == block.prev_hash:
-                block.hash = block_hash #update the hash
-                prev_hash = block_hash #update the previous hash
-            else:
-                result = False
-        return result
+    def check_chain_validity(self, chain):
+        if not chain:
+            return False
+        genesis = chain[0]
+        if (genesis.index != 0 or genesis.prev_hash != "0" or
+                genesis.transactions != [] or genesis.nonce != 0 or
+                genesis.hash != genesis.generate_hash()):
+            return False
+        for index, block in enumerate(chain[1:], 1):
+            if (block.index != index or block.prev_hash != chain[index - 1].hash or
+                    not self.is_valid(block, block.hash)):
+                return False
+        return True
 
     #validity helper method; checks if hash has enough difficulty and matches the hash
     def is_valid(cls, block, block_hash):

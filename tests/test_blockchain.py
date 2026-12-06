@@ -24,3 +24,26 @@ class BlockchainTests(unittest.TestCase):
         chain = Blockchain()
         block = Block(1, [], chain.last_block().hash)
         self.assertTrue(chain.is_valid(block, chain.p_o_w_2(block)))
+    def test_genesis_and_mined_chain_validate(self):
+        chain = Blockchain()
+        self.assertTrue(chain.check_chain_validity(chain.chain))
+        chain.add_pending({"file_size": 10})
+        chain.mine()
+        self.assertTrue(chain.check_chain_validity(chain.chain))
+    def test_tampering_is_rejected(self):
+        chain = Blockchain()
+        chain.add_pending({"file_size": 10})
+        chain.mine()
+        chain.chain[1].transactions[0]["file_size"] = 11
+        self.assertFalse(chain.check_chain_validity(chain.chain))
+    def test_empty_or_missing_genesis_is_rejected(self):
+        chain = Blockchain()
+        chain.add_pending({"file_size": 10})
+        chain.mine()
+        self.assertFalse(chain.check_chain_validity([]))
+        self.assertFalse(chain.check_chain_validity(chain.chain[1:]))
+    def test_invalid_index_is_rejected_even_with_valid_proof(self):
+        chain = Blockchain()
+        block = Block(2, [], chain.last_block().hash)
+        block.hash = chain.p_o_w_2(block)
+        self.assertFalse(chain.check_chain_validity([chain.last_block(), block]))
